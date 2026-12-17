@@ -1,51 +1,48 @@
-# sqatester: SDET portfolio project
+# sqatester
 
-React/Vite front-end project for Jennifer McKinley's SDET and quality-engineering portfolio.
+A React and Vite portfolio site focused on AI engineering, agentic systems, quality engineering, test automation, and DevOps. The project cards link to public repositories and distinguish active development, implemented components, research prototypes, and architecture scaffolds.
 
-The primary portfolio is at [jenr8edai.com](https://jenr8edai.com). This repository holds the source and tests for an earlier React/Vite portfolio site.
+## Preview
 
-## Status
+GitHub Pages is configured to publish this site at [jenr8ed.github.io/sqatester](https://jenr8ed.github.io/sqatester/). The repository's Pages configuration reports a built site, but the URL could not be independently reached from this environment. The link is provided as the configured preview, not as a guarantee of current availability.
 
-**Hosted demo currently unavailable.** The GitHub Pages address previously linked from this README (`jenr8ed.github.io/sqatester`) returned a 404 when last checked. The cause has not been determined. This repository is source code and tests only.
+The GitHub Pages workflow deploys pushes to `main`. Pull requests do not deploy automatically.
 
-## Tech stack
+## Technology
 
 - React 18
 - Vite
 - Tailwind CSS
-- Lucide React icons
-- Vitest (test runner)
+- Lucide React
+- Vitest and React Testing Library
 
-## Development
+## Run locally
+
+Requires Node.js 18 or newer.
 
 ```bash
-# Install dependencies
-npm install
-
-# Run dev server
+npm ci
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
 ```
 
-## Testing
-
-The repository includes a `tests/` directory containing `App.test.jsx` (Vitest) and `test_app.py`, and a `vitest.config.js` configuration.
+## Verify and preview a production build
 
 ```bash
 npm test
+npm run build
+npm run preview
 ```
 
-`npm test` runs `vitest run`. Test results and coverage have not been recorded for this README, and `tests/test_app.py` is not run by this command.
+## Browser smoke test
 
-## Deployment
+`tests/test_app.py` is a separate Playwright smoke test; it is not run by `npm test`. It starts the Vite development server and checks the rendered portfolio. To use it, install Python Playwright and its Chromium browser, then run:
 
-GitHub Pages is enabled for this repository, but the current deployment is not working (see Status). No deployment is documented as verified.
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python tests/test_app.py
+```
 
 ## License
 
-Copyright © 2026 Jennifer McKinley. All rights reserved.
+This repository does not include a `LICENSE` file. No license to reuse or redistribute the code is granted by the repository's public visibility.

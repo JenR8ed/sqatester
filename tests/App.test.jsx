@@ -1,36 +1,50 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import App from '../src/App';
 
-describe('App Component Clock Interval', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
+describe('portfolio page', () => {
+  it('renders the portfolio identity and focus areas', () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: 'Jennifer McKinley', level: 1 })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Engineering focus' })).toBeInTheDocument();
+    expect(screen.getByText('Quality engineering')).toBeInTheDocument();
+    expect(screen.getByText('DevOps and CI/CD')).toBeInTheDocument();
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
+  it('describes the flagship implementation and planned migration separately', () => {
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: 'AI-List-Assist' })).toBeInTheDocument();
+    expect(
+      screen.getByText(/checked-in implementation uses Flask, Jinja, and SQLite/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/architecture is planned, not complete/i)
+    ).toBeInTheDocument();
   });
 
-  it('should clear the clock interval when the component is unmounted', () => {
-    const clearIntervalSpy = vi.spyOn(global, 'clearInterval');
-    const setIntervalSpy = vi.spyOn(global, 'setInterval');
+  it('keeps only the approved public profile links and omits unsupported claims', () => {
+    render(<App />);
 
-    // Render the component to start the interval
-    const { unmount } = render(<App />);
-
-    // Check that setInterval was called
-    expect(setIntervalSpy).toHaveBeenCalledWith(expect.any(Function), 1000);
-
-    // Get the intervalId that was created
-    const intervalId = setIntervalSpy.mock.results[0].value;
-
-    // Unmount the component to trigger cleanup
-    unmount();
-
-    // Check that clearInterval was called with the correct intervalId
-    expect(clearIntervalSpy).toHaveBeenCalledWith(intervalId);
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/JenR8ed'
+    );
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      'https://linkedin.com/in/jenr8ed-ai'
+    );
+    expect(screen.getByRole('link', { name: 'Portfolio' })).toHaveAttribute(
+      'href',
+      'https://jenr8edai.com/'
+    );
+    expect(screen.queryByRole('link', { name: /email/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/10\+ years|99\.9%|one-click/i)).not.toBeInTheDocument();
+    expect(screen.queryByTitle('Certifications')).not.toBeInTheDocument();
   });
 });
